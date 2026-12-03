@@ -167,6 +167,7 @@
 
   function readHash() {
     var hash = window.location.hash.replace(/^#/, '');
+    if (!hash) hash = window.location.search.replace(/^\?/, '');
     if (!hash) return;
     var params = new URLSearchParams(hash);
     if (params.get('q')) state.q = params.get('q');
